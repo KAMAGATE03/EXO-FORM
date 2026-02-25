@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Horoscope</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 40px;
+            background-image: url("images/stars-background.jpg");
+            background-size: cover;
+            background-position: center;
+            background-image: url(pl.jpeg);
+            background-position: center;
+            background-size: cover;
+            background-attachment: fixed;
+            color: white;
+        }
+
+        .form-container {
+            background: rgba(0, 0, 0, 0.6);
+            width: 200px;
+            padding: 50px;
+            border-radius: 12px;
+            display: inline-block;
+        }
+
+        .card {
+            display: inline-block;
+            padding: 25px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            max-width: 500px;
+            margin-top: 20px;
+            color: #000;
+            text-align: left;
+            animation: fadeZoom 0.8s forwards;
+        }
+
+        .error {
+            color: red;
+            font-weight: bold;
+        }
+
+        .success {
+            color: lightgreen;
+            font-weight: bold;
+        }
+
+        @keyframes fadeZoom {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            background: #6a1b9a;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #4a0f6a;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="form-container">
+        <h1> Decouvre ton Horoscope aujourd'hui </h1>
+
+        <form id="formAstro">
+
+            <label>Nom :</label><br>
+            <input type="text" id="nom" required><br><br>
+
+            <label>Prénom :</label><br>
+            <input type="text" id="prenom" required><br><br>
+
+            <label>Jour de naissance :</label><br>
+            <input type="number" id="jour" min="1" max="31" required><br><br>
+
+            <label>Mois de naissance :</label><br>
+            <input type="number" id="mois" min="1" max="12" required><br><br>
+
+            <label>Année de naissance :</label><br>
+            <input type="number" id="annee" min="1900" max="2100" required><br><br>
+
+            <button type="submit">Voir mon signe</button>
+
+        </form>
+
+        <p id="message"></p>
+
+    </div>
+
+    <div id="result"></div>
+
+    <script>
+
+        document.getElementById("formAstro").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            let nom = document.getElementById("nom").value.trim();
+            let prenom = document.getElementById("prenom").value.trim();
+            let jour = parseInt(document.getElementById("jour").value);
+            let mois = parseInt(document.getElementById("mois").value);
+            let annee = document.getElementById("annee").value;
+
+            let message = document.getElementById("message");
+            let resultDiv = document.getElementById("result");
+
+            if (!nom || !prenom || isNaN(jour) || isNaN(mois) || !annee) {
+                message.className = "error";
+                message.textContent = "⚠️ Veuillez remplir tous les champs correctement.";
+                resultDiv.innerHTML = "";
+                return;
+            }
+
+            let signe = "", description = "";
+
+            /* ✅ DESCRIPTION PLUS DÉTAILLÉE */
+
+            if ((mois === 3 && jour >= 21) || (mois === 4 && jour <= 19)) {
+                signe = "Bélier";
+                description = "Le Bélier est un signe de feu. Il est courageux, dynamique, indépendant et aime relever des défis. Il agit rapidement et aime être leader.";
+            }
+            else if ((mois === 4 && jour >= 20) || (mois === 5 && jour <= 20)) {
+                signe = "Taureau";
+                description = "Le Taureau est patient, loyal et déterminé. Il aime la stabilité, le confort et la sécurité. C’est un signe très persévérant.";
+            }
+            else if ((mois === 5 && jour >= 21) || (mois === 6 && jour <= 20)) {
+                signe = "Gémeaux";
+                description = "Les Gémeaux sont communicatifs, intelligents et curieux. Ils aiment apprendre et échanger avec les autres.";
+            }
+            else if ((mois === 6 && jour >= 21) || (mois === 7 && jour <= 22)) {
+                signe = "Cancer";
+                description = "Le Cancer est sensible, protecteur et attaché à sa famille. Il possède une forte intuition et une grande émotion.";
+            }
+            else if ((mois === 7 && jour >= 23) || (mois === 8 && jour <= 22)) {
+                signe = "Lion";
+                description = "Le Lion est charismatique, confiant et leader naturel. Il aime être reconnu et apprécié.";
+            }
+            else if ((mois === 8 && jour >= 23) || (mois === 9 && jour <= 22)) {
+                signe = "Vierge";
+                description = "La Vierge est organisée, analytique et perfectionniste. Elle aime la précision et la discipline.";
+            }
+            else if ((mois === 9 && jour >= 23) || (mois === 10 && jour <= 22)) {
+                signe = "Balance";
+                description = "La Balance aime l’équilibre, la justice et l’harmonie. Elle recherche la paix dans ses relations.";
+            }
+            else if ((mois === 10 && jour >= 23) || (mois === 11 && jour <= 21)) {
+                signe = "Scorpion";
+                description = "Le Scorpion est intense, mystérieux et passionné. Il possède une forte personnalité et une grande profondeur émotionnelle.";
+            }
+            else if ((mois === 11 && jour >= 22) || (mois === 12 && jour <= 21)) {
+                signe = "Sagittaire";
+                description = "Le Sagittaire est optimiste, aventurier et libre. Il aime explorer et découvrir de nouvelles expériences.";
+            }
+            else if ((mois === 12 && jour >= 22) || (mois === 1 && jour <= 19)) {
+                signe = "Capricorne";
+                description = "Le Capricorne est discipliné, ambitieux et responsable. Il travaille dur pour atteindre ses objectifs.";
+            }
+            else if ((mois === 1 && jour >= 20) || (mois === 2 && jour <= 18)) {
+                signe = "Verseau";
+                description = "Le Verseau est original, indépendant et visionnaire. Il aime l’innovation et la liberté.";
+            }
+            else if ((mois === 2 && jour >= 19) || (mois === 3 && jour <= 20)) {
+                signe = "Poissons";
+                description = "Les Poissons sont intuitifs, sensibles et rêveurs. Ils ont une grande imagination et une forte empathie.";
+            }
+            else {
+                message.className = "error";
+                message.textContent = "⚠️ Date invalide.";
+                resultDiv.innerHTML = "";
+                return;
+            }
+
+            /* ✅ AFFICHAGE SANS ANNÉE */
+
+            message.className = "success";
+            message.textContent = "✅ Signe trouvé avec succès !";
+
+            resultDiv.innerHTML = `
+<div class="card">
+<h2>🔮 ${signe}</h2>
+<p><strong>Nom :</strong> ${nom} ${prenom}</p>
+<p><strong>Description :</strong></p>
+<p>${description}</p>
+</div>
+`;
+
+        });
+
+    </script>
+
+</body>
+
+</html>
